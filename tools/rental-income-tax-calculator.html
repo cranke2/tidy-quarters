@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rental Income Tax Calculator</title>
+<link rel="canonical" href="https://cranke2.github.io/tidy-quarters/tools/rental-income-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tidy Quarters">
+<meta property="og:title" content="Rental Income Tax Calculator">
+<meta property="og:description" content="Free UK landlord calculator: tax on your rental profit for 2026-27 with mortgage interest relief, and what the 24% property rate from April 2027 will cost you.">
+<meta property="og:url" content="https://cranke2.github.io/tidy-quarters/tools/rental-income-tax-calculator.html">
+<meta property="og:image" content="https://cranke2.github.io/tidy-quarters/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Free UK landlord calculator: tax on your rental profit for 2026-27 with mortgage interest relief, and what the 24% property rate from April 2027 will cost you.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../guides/guides.css">
+<style>
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:14px;margin:18px 0}
+.row{display:grid;grid-template-columns:1fr 190px;gap:12px;align-items:center}.row>*{min-width:0}
+label{font-weight:600;font-size:16px}label small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+input,select{font:500 17px var(--mono);padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+select{font-family:inherit;font-size:16px}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.months label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.months input{font-size:15px;padding:7px 8px}
+.res{background:var(--soft);border-radius:8px;padding:16px;display:grid;gap:8px}
+.res .big{font:800 22px/1.2 var(--display)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent,#2A9D8F)}
+.ledger{display:grid;grid-template-columns:1fr auto;gap:6px 18px;margin:0}.ledger dt{color:var(--muted)}.ledger dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:520px){.row{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><div class="wrap">
+<header><a class="brand" href="../index.html">Tidy Quarters</a><a class="back" href="../index.html#check">Free MTD checker</a></header>
+<article>
+<div class="eyebrow">Free tool · Landlords</div>
+<h1>Rental income tax calculator</h1>
+<p>See how much tax you'll pay on your rental profit this year, including the 20% tax credit for mortgage interest, and what the new property rates will cost from April 2027. It's for landlords in England, Wales and Northern Ireland. It's filled in with an example.</p>
+<div class="calc">
+  <div class="row"><label for="other">Your other income for the year<small>Salary, pension or self-employed profit, before tax. Leave out savings and dividends</small></label><input id="other" inputmode="decimal" value="30,000"></div>
+  <div class="row"><label for="rent">Rent received<small>Your share, if you own jointly</small></label><input id="rent" inputmode="decimal" value="12,000"></div>
+  <div class="row"><label for="exp">Allowable expenses<small>Agent fees, repairs, insurance, certificates. Not mortgage interest</small></label><input id="exp" inputmode="decimal" value="2,500"></div>
+  <div class="row"><label for="fin">Mortgage interest and finance costs<small>Interest only, not capital repayments</small></label><input id="fin" inputmode="decimal" value="4,000"></div>
+  <div class="res" aria-live="polite">
+    <div class="big" id="verdict"></div>
+    <dl class="ledger">
+      <dt>Rental profit</dt><dd id="profit"></dd>
+      <dt>Tax on rental profit, 2026-27</dt><dd id="t1"></dd>
+      <dt>Less mortgage interest credit (20%)</dt><dd id="r1"></dd>
+      <dt><b>Extra tax for 2026-27</b></dt><dd id="n1" style="font-weight:600"></dd>
+      <dt>Same figures in 2027-28 (24% rates)</dt><dd id="n2"></dd>
+      <dt>Set aside each month</dt><dd id="mo"></dd>
+    </dl>
+    <p class="meta" id="note" style="margin:0"></p>
+  </div>
+</div>
+<h2>How it's worked out</h2>
+<ul>
+<li><b>Rental profit</b> is rent minus allowable expenses. Mortgage interest isn't deducted. Instead you get a tax credit.</li>
+<li><b>The mortgage interest credit</b> is 20% of the lowest of: your finance costs, your rental profit, or your income above the personal allowance. If the profit or income figure is lower, the rest of your finance costs carries forward to next year. The credit can't create a refund.</li>
+<li><b>2026-27:</b> rental profit is taxed at the normal rates of 20%, 40% and 45%, on top of your other income. The personal allowance is £12,570, and it's reduced by £1 for every £2 of income over £100,000.</li>
+<li><b>From 6 April 2027:</b> property income has its own rates of 24%, 44% and 49%, set at Budget 2026. It's taxed after your other income, and your personal allowance is used against your other income first. Budget 2025 said the mortgage interest credit moves to the property basic rate too. We've assumed that's 24%, but HMRC hasn't yet published it in its own words.</li>
+<li><b>Scotland:</b> Scottish taxpayers pay Scottish rates, so this calculator isn't for you. The Welsh government can also set its own property rates.</li>
+<li><b>Small rental income?</b> If your rent is £1,000 or less, the property allowance usually means no tax. Check with the <a href="side-income-checker.html">side income checker</a>.</li>
+</ul>
+<p>Sources: gov.uk, "Changes to tax relief for residential landlords: how it's worked out", "Income Tax: changes to tax rates for property and savings income" (29 October 2026), "Budget 2026: Annex A rates and allowances" and "Change to tax rates for property, savings and dividend income: technical note", checked 4 November 2026.</p>
+</article>
+<div class="cta"><b>Record every allowable cost.</b> The MTD Record Keeper's landlord spreadsheet keeps mortgage interest separate from your other costs, with HMRC's categories and quarterly totals built in. £9.<br><a class="btn" href="https://crankster205.gumroad.com/l/mtd-record-keeper">Get the kit, £9</a></div>
+<nav class="more" aria-label="More free tools"><h2>More free tools</h2><ul><li><a href="self-employed-tax-calculator.html">Self-employed tax calculator</a></li><li><a href="payments-on-account.html">Payments on account calculator</a></li><li><a href="self-assessment-penalty-calculator.html">Self Assessment penalty calculator</a></li><li><a href="simplified-expenses.html">Simplified expenses calculator</a></li><li><a href="side-income-checker.html">Side income checker</a></li><li><a href="vat-threshold-checker.html">VAT threshold checker</a></li><li><a href="repair-or-improvement.html">Repair or improvement checker</a></li><li><a href="index.html">All tools and guides</a></li></ul></nav>
+<footer>General information, not tax advice. An estimate for one property business; it ignores savings, dividends, losses brought forward and other reliefs. Tidy Quarters is independent and not affiliated with HMRC.</footer>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function n(id){var v=parseFloat(String($(id).value).replace(/[^0-9.]/g,''));return isNaN(v)||v<0?0:v;}
+  function g(x){return '£'+Math.round(x).toLocaleString('en-GB');}
+  function pa(inc){return Math.max(0,12570-Math.max(0,(inc-100000)/2));}
+  function band(from,amt,r){ // tax a slice of taxable income [from, from+amt) at rates r=[b,h,a]
+    var cuts=[0,37700,125140,Infinity],t=0;
+    for(var i=0;i<3;i++){var lo=Math.max(from,cuts[i]),hi=Math.min(from+amt,cuts[i+1]);if(hi>lo)t+=(hi-lo)*r[i];}
+    return t;}
+  function calc(){
+    var o=n('other'),rent=n('rent'),exp=n('exp'),fin=n('fin');
+    var p=Math.max(rent-exp,0), tot=o+p, P=pa(tot);
+    var oT=Math.max(0,o-P), pT=Math.max(0,p-Math.max(0,P-o));
+    var main=[0.2,0.4,0.45], prop=[0.24,0.44,0.49];
+    var otherTax=band(0,oT,main), paLoss=otherTax-band(0,Math.max(0,o-pa(o)),main);
+    var base=Math.min(fin,p,Math.max(0,tot-P));
+    var t1=band(oT,pT,main)+paLoss, r1=Math.min(0.2*base,otherTax+t1), n1=Math.max(0,t1-r1);
+    var t2=band(oT,pT,prop)+paLoss, r2=Math.min(0.24*base,otherTax+t2), n2=Math.max(0,t2-r2);
+    var cf=Math.max(0,fin-base);
+    $('profit').textContent=g(p);$('t1').textContent=g(t1);$('r1').textContent='−'+g(r1);$('n1').textContent=g(n1);$('n2').textContent=g(n2);$('mo').textContent=g(n1/12);
+    $('verdict').textContent= n1>0 ? 'About '+g(n1)+' tax on your rental profit this year.' : 'No extra tax on your rental profit this year.';
+    var notes=[];
+    if(n2>n1) notes.push('From April 2027 the same profit would cost '+g(n2-n1)+' more a year.');
+    if(paLoss>0) notes.push('This includes '+g(paLoss)+' from losing part of your personal allowance over £100,000.');
+    if(cf>0) notes.push(g(cf)+' of finance costs can’t be used this year and carries forward.');
+    if(p>0&&rent<=1000) notes.push('Your rent is £1,000 or less, so the property allowance may cover it.');
+    $('note').textContent=notes.join(' ');
+  }
+  document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body></html>
